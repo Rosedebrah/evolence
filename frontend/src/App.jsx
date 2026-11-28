@@ -20,7 +20,7 @@ import PrivacyPolicy from './Components/Legal/PrivacyPolicy'
 import TermsOfService from './Components/Legal/TermsOfService'
 import CookiePolicy from './Components/Legal/CookiePolicy'
 import CookieConsent from './Components/CookieConsent/CookieConsent'
-
+import { SHOW_TEAM } from './config/features'
 
 
 
@@ -44,8 +44,12 @@ const Home = () => (
       <Projects />
       <Title subTitle="REVIEWS" title="What Our Clients Say" />
       <Reviews />
+      {SHOW_TEAM && (
+        <>
       <Title subTitle="THE PEOPLE BEHIND THE WORK" title="Meet the Co-Founders" />
       <Team />
+      </>
+      )}
       <Faq />
       <Title subTitle="CONTACT US" title="Get In Touch" />
       <Contact />

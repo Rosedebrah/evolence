@@ -5,6 +5,8 @@ import menu_icon from '../../assets/menu-icon.png'
 import { Link as ScrollLink } from 'react-scroll'
 import { Link as RouterLink, useLocation, useNavigate } from 'react-router-dom'
 import { FiPhoneCall } from 'react-icons/fi'
+import { SHOW_TEAM } from '../../config/features'
+
 
 const Navbar = () => {
   const [sticky, setSticky] = useState(false)
@@ -79,7 +81,7 @@ const Navbar = () => {
         <li><NavItem to="about" offset={-150} label="About Us" /></li>
         <li><NavItem to="projects" offset={-260} label="Our Projects" /></li>
         <li><NavItem to="reviews" offset={-260} label="Reviews" /></li>
-        <li><NavItem to="team" offset={-260} label="Our Team" /></li>
+        {SHOW_TEAM && <li><NavItem to="team" offset={-260} label="Our Team" /></li>}
         <li><NavItem to="contact" offset={-260} label="Book a Free Call" isButton /></li>
       </ul>
 

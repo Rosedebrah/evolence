@@ -4,6 +4,7 @@ import { Link as ScrollLink } from 'react-scroll'
 import { Link as RouterLink, useLocation, useNavigate } from 'react-router-dom'
 import logo from '../../assets/logo.webp'
 import { FaLinkedinIn, FaInstagram, FaWhatsapp } from 'react-icons/fa'
+import { SHOW_TEAM } from '../../config/features'
 
 const Footer = () => {
   const [email, setEmail] = useState('')
@@ -68,7 +69,7 @@ const Footer = () => {
             <li><FooterLink to="about" label="About Us" /></li>
             <li><FooterLink to="projects" label="Our Projects" /></li>
             <li><FooterLink to="reviews" label="Reviews" /></li>
-            <li><FooterLink to="team" label="Our Team" /></li>
+            {SHOW_TEAM && <li><FooterLink to="team" label="Our Team" /></li>}
             <li><FooterLink to="faq" label="FAQs" /></li>
           </ul>
         </div>

@@ -1,10 +1,12 @@
-import React from 'react'
+import React, {lazy, Suspense} from 'react'
 import './Hero.css'
 import dark_arrow from '../../assets/dark-arrow.png'
 import heroBg from '../../assets/hero.webp'
 import logo from '../../assets/logo.webp'
 import { Link } from 'react-scroll'
+import ParticleErrorBoundary from './ParticleErrorBoundary'
 
+const ParticleBackground = lazy(() => import('./ParticleBackground')) 
 const Hero = () => {
   return (
     <div
@@ -12,6 +14,13 @@ const Hero = () => {
       id='hero'
       style={{ backgroundImage: `linear-gradient(rgba(8,0,58,0.75), rgba(8,0,58,0.75)), url(${heroBg})` }}
     >
+      <ParticleErrorBoundary>
+      <Suspense fallback = {null}>
+        <ParticleBackground />
+      </Suspense>
+      </ParticleErrorBoundary>
+
+      
       <div className='hero-inner'>
 
         {/* Badge */}
